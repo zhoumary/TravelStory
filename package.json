@@ -1,0 +1,45 @@
+{
+  "name": "traveler-log-game",
+  "version": "1.0.0",
+  "description": "A location-based travel simulation game starting from Chengdu, China",
+  "main": "index.html",
+  "scripts": {
+    "test": "jest --run",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage --run",
+    "test:pbt": "jest --testNamePattern=\"Property\" --run",
+    "serve": "python3 -m http.server 8000",
+    "serve-alt": "python -m SimpleHTTPServer 8000"
+  },
+  "keywords": [
+    "game",
+    "travel",
+    "simulation",
+    "chengdu",
+    "location-based"
+  ],
+  "author": "Traveler Log Game Team",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "fast-check": "^3.15.0",
+    "@types/jest": "^29.5.8"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "setupFilesAfterEnv": ["<rootDir>/tests/setup.js"],
+    "testMatch": [
+      "<rootDir>/tests/**/*.test.js",
+      "<rootDir>/tests/**/*.spec.js"
+    ],
+    "collectCoverageFrom": [
+      "js/**/*.js",
+      "!js/main.js",
+      "!**/node_modules/**"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": ["text", "lcov", "html"],
+    "verbose": true
+  }
+}

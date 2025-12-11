@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traveler Log Game</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Profile Creation Screen -->
+        <div id="profile-screen" class="screen active">
+            <div class="profile-content">
+                <h1>Create Your Traveler</h1>
+                <div id="avatar-selection" class="avatar-grid">
+                    <!-- Avatar images will be populated by JavaScript -->
+                </div>
+                <div class="name-input-section">
+                    <label for="traveler-name">Enter your name:</label>
+                    <input type="text" id="traveler-name" placeholder="Your traveler name" maxlength="20">
+                    <div id="name-validation" class="validation-message"></div>
+                </div>
+                <button id="create-profile-btn" class="primary-btn" disabled>Start Journey</button>
+            </div>
+        </div>
+
+        <!-- Main Game Screen -->
+        <div id="game-screen" class="screen">
+            <header class="game-header">
+                <div class="traveler-info">
+                    <img id="current-avatar" src="" alt="Traveler Avatar" class="avatar-small">
+                    <span id="current-name"></span>
+                </div>
+                <div class="session-info">
+                    <span id="session-timer">10:00</span>
+                    <span id="day-counter">Day 1</span>
+                </div>
+                <button id="settings-btn" class="icon-btn">⚙️</button>
+            </header>
+
+            <main class="game-main">
+                <!-- Map Canvas -->
+                <div class="map-container">
+                    <canvas id="game-map" width="800" height="600"></canvas>
+                    <div id="map-ui-overlay">
+                        <div id="location-info-panel" class="info-panel hidden">
+                            <h3 id="location-name"></h3>
+                            <p id="location-description"></p>
+                            <button id="check-in-btn" class="primary-btn">Check In</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Check-in Modal -->
+                <div id="checkin-modal" class="modal hidden">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 id="checkin-location-name"></h2>
+                            <button id="close-checkin" class="close-btn">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="location-images">
+                                <!-- Images will be populated by JavaScript -->
+                            </div>
+                            <div class="mood-log-section">
+                                <label for="mood-log">How do you feel about this place?</label>
+                                <textarea id="mood-log" placeholder="Share your thoughts and feelings about this location..." maxlength="500"></textarea>
+                                <div class="character-count">0/500</div>
+                            </div>
+                            <button id="complete-checkin" class="primary-btn">Complete Check-in</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Summary Modal -->
+                <div id="summary-modal" class="modal hidden">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>Daily Summary</h2>
+                            <button id="close-summary" class="close-btn">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div id="summary-content">
+                                <!-- Summary content will be populated by JavaScript -->
+                            </div>
+                            <button id="start-new-day" class="primary-btn">Start New Day</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen">
+            <div class="settings-content">
+                <h2>Settings</h2>
+                <div class="setting-group">
+                    <label>Change Avatar:</label>
+                    <div id="settings-avatar-grid" class="avatar-grid">
+                        <!-- Avatar options will be populated -->
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label for="settings-name">Change Name:</label>
+                    <input type="text" id="settings-name" maxlength="20">
+                </div>
+                <div class="settings-actions">
+                    <button id="save-settings" class="primary-btn">Save Changes</button>
+                    <button id="cancel-settings" class="secondary-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/interfaces.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/profile-system.js"></script>
+    <script src="js/map-system.js"></script>
+    <script src="js/time-management.js"></script>
+    <script src="js/journey-system.js"></script>
+    <script src="js/progressive-unlock.js"></script>
+    <script src="js/summary-system.js"></script>
+    <script src="js/game-manager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
